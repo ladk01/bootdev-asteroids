@@ -3,6 +3,7 @@ __pycache__/
 *.py[oc]
 build/
 game_state.jsonl
+game_events.jsonl
 dist/
 wheels/
 *.egg-info
