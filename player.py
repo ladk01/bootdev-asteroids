@@ -25,6 +25,7 @@ class Player(CircleShape):
         self.rotation += PLAYER_TURN_SPEED * dt
 
     def update(self, dt: float) -> None:
+        self.wrap()
         keys = pygame.key.get_pressed()
         self.shoot_timer -= dt
         if keys[pygame.K_SPACE]:
