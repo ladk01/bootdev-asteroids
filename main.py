@@ -29,6 +29,7 @@ def main():
     AsteroidField.containers = (updatable)
     player = Player(SCREEN_WIDTH / 2 , SCREEN_HEIGHT / 2)
     AsteroidField()
+    lives = 3
     while True:
         log_state()
         for event in pygame.event.get():
@@ -38,9 +39,15 @@ def main():
         updatable.update(dt)
         for a in asteroids:
             if a.collides_with(player) == True:
+                if player.invuln > 0:
+                    continue
                 log_event("player_hit")
-                print("Game over!")
-                sys.exit()
+                lives -= 1
+                a.kill()
+                player.respawn()
+                if lives == 0:
+                    print("Game over!")
+                    sys.exit()
         for a in asteroids:
             for s in shots:
                 if a.collides_with(s) == True:
